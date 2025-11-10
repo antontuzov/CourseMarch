@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI/ML Course - JavaScript Implementations</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f1f5f9;
+            --gray: #94a3b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker), #1e1b4b);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .module-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .module-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #93c5fd;
+        }
+        
+        .module-card h3 {
+            font-size: 1.2rem;
+            margin: 1rem 0 0.5rem 0;
+            color: #c4b5fd;
+        }
+        
+        .module-card p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .demo-section {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .demo-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #a78bfa;
+        }
+        
+        .calculator {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .calc-section {
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .calc-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #93c5fd;
+        }
+        
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: rgba(15, 23, 42, 0.7);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        button {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background: rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(37, 99, 235, 0.5);
+        }
+        
+        .result h4 {
+            margin-bottom: 0.5rem;
+            color: #93c5fd;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Complete AI/ML Developer</h1>
+            <p class="subtitle">From Mathematics to Production - JavaScript Implementations</p>
+        </header>
+        
+        <section class="modules-grid">
+            <div class="module-card">
+                <h2>Module 1: Mathematical Foundations</h2>
+                <h3>Week 1: Linear Algebra</h3>
+                <p>Vector and matrix operations implemented from scratch. Includes addition, subtraction, multiplication, and transformations.</p>
+                
+                <h3>Week 2: Calculus</h3>
+                <p>Gradient descent and optimization algorithms. Manual gradient calculation and chain rule implementation.</p>
+                
+                <h3>Week 3: Probability & Statistics</h3>
+                <p>Probability distributions and statistical inference. Hypothesis testing and maximum likelihood estimation.</p>
+            </div>
+            
+            <div class="module-card">
+                <h2>Module 2: Machine Learning</h2>
+                <h3>Week 4: Supervised Learning I</h3>
+                <p>Linear and logistic regression implementations. Model evaluation metrics and cross-validation.</p>
+                
+                <h3>Week 5: Supervised Learning II</h3>
+                <p>Decision trees, random forests, and support vector machines. K-Nearest Neighbors classifier.</p>
+                
+                <h3>Week 6: Unsupervised Learning</h3>
+                <p>K-means clustering and dimensionality reduction. Principal Component Analysis implementation.</p>
+            </div>
+            
+            <div class="module-card">
+                <h2>Module 3: Deep Learning</h2>
+                <h3>Week 7: Neural Networks</h3>
+                <p>Feedforward networks and backpropagation from scratch. Activation functions and loss functions.</p>
+                
+                <h3>Week 8: Advanced Architectures</h3>
+                <p>Convolutional and Recurrent Neural Networks. LSTM and GRU implementations.</p>
+                
+                <h3>Week 9: Modern Deep Learning</h3>
+                <p>Transformers and attention mechanisms. Generative Adversarial Networks.</p>
+            </div>
+        </section>
+        
+        <section class="demo-section">
+            <h2>Interactive Demonstrations</h2>
+            <div class="calculator">
+                <div class="calc-section">
+                    <h3>Linear Algebra Calculator</h3>
+                    <div class="input-group">
+                        <label for="vector1">Vector 1 (comma separated)</label>
+                        <input type="text" id="vector1" placeholder="e.g., 1, 2, 3" value="1, 2, 3">
+                    </div>
+                    <div class="input-group">
+                        <label for="vector2">Vector 2 (comma separated)</label>
+                        <input type="text" id="vector2" placeholder="e.g., 4, 5, 6" value="4, 5, 6">
+                    </div>
+                    <div class="input-group">
+                        <label for="operation">Operation</label>
+                        <select id="operation">
+                            <option value="add">Addition</option>
+                            <option value="subtract">Subtraction</option>
+                            <option value="dot">Dot Product</option>
+                            <option value="magnitude">Magnitude (V1)</option>
+                            <option value="normalize">Normalize (V1)</option>
+                        </select>
+                    </div>
+                    <button onclick="calculateVector()">Calculate</button>
+                    <div id="vector-result" class="result" style="display: none;">
+                        <h4>Result:</h4>
+                        <p id="vector-result-text"></p>
+                    </div>
+                </div>
+                
+                <div class="calc-section">
+                    <h3>Matrix Operations</h3>
+                    <div class="input-group">
+                        <label for="matrix1">Matrix 1 (rows separated by semicolon)</label>
+                        <input type="text" id="matrix1" placeholder="e.g., 1,2;3,4" value="1, 2; 3, 4">
+                    </div>
+                    <div class="input-group">
+                        <label for="matrix2">Matrix 2 (rows separated by semicolon)</label>
+                        <input type="text" id="matrix2" placeholder="e.g., 5,6;7,8" value="5, 6; 7, 8">
+                    </div>
+                    <div class="input-group">
+                        <label for="matrix-operation">Operation</label>
+                        <select id="matrix-operation">
+                            <option value="add">Addition</option>
+                            <option value="multiply">Multiplication</option>
+                            <option value="transpose">Transpose (M1)</option>
+                        </select>
+                    </div>
+                    <button onclick="calculateMatrix()">Calculate</button>
+                    <div id="matrix-result" class="result" style="display: none;">
+                        <h4>Result:</h4>
+                        <p id="matrix-result-text"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Complete AI/ML Developer Course - JavaScript Implementations</p>
+            <p>All algorithms implemented from scratch for educational purposes</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple vector implementation for the demo
+        class Vector {
+            constructor(elements) {
+                this.elements = elements.map(Number);
+            }
+            
+            add(vector) {
+                if (this.elements.length !== vector.elements.length) {
+                    throw new Error("Vectors must have the same dimensions for addition");
+                }
+                const result = this.elements.map((val, i) => val + vector.elements[i]);
+                return new Vector(result);
+            }
+            
+            subtract(vector) {
+                if (this.elements.length !== vector.elements.length) {
+                    throw new Error("Vectors must have the same dimensions for subtraction");
+                }
+                const result = this.elements.map((val, i) => val - vector.elements[i]);
+                return new Vector(result);
+            }
+            
+            dot(vector) {
+                if (this.elements.length !== vector.elements.length) {
+                    throw new Error("Vectors must have the same dimensions for dot product");
+                }
+                return this.elements.reduce((sum, val, i) => sum + val * vector.elements[i], 0);
+            }
+            
+            magnitude() {
+                return Math.sqrt(this.elements.reduce((sum, val) => sum + val * val, 0));
+            }
+            
+            normalize() {
+                const mag = this.magnitude();
+                if (mag === 0) {
+                    throw new Error("Cannot normalize zero vector");
+                }
+                return new Vector(this.elements.map(val => val / mag));
+            }
+            
+            toString() {
+                return `[${this.elements.join(', ')}]`;
+            }
+        }
+        
+        // Simple matrix implementation for the demo
+        class Matrix {
+            constructor(rows) {
+                this.rows = rows.map(row => row.map(Number));
+                this.rowsCount = rows.length;
+                this.colsCount = rows[0] ? rows[0].length : 0;
+            }
+            
+            add(matrix) {
+                if (this.rowsCount !== matrix.rowsCount || this.colsCount !== matrix.colsCount) {
+                    throw new Error("Matrices must have the same dimensions for addition");
+                }
+                
+                const result = [];
+                for (let i = 0; i < this.rowsCount; i++) {
+                    const row = [];
+                    for (let j = 0; j < this.colsCount; j++) {
+                        row.push(this.rows[i][j] + matrix.rows[i][j]);
+                    }
+                    result.push(row);
+                }
+                
+                return new Matrix(result);
+            }
+            
+            multiply(matrix) {
+                if (this.colsCount !== matrix.rowsCount) {
+                    throw new Error("Number of columns in first matrix must equal number of rows in second matrix");
+                }
+                
+                const result = [];
+                for (let i = 0; i < this.rowsCount; i++) {
+                    const row = [];
+                    for (let j = 0; j < matrix.colsCount; j++) {
+                        let sum = 0;
+                        for (let k = 0; k < this.colsCount; k++) {
+                            sum += this.rows[i][k] * matrix.rows[k][j];
+                        }
+                        row.push(sum);
+                    }
+                    result.push(row);
+                }
+                
+                return new Matrix(result);
+            }
+            
+            transpose() {
+                const result = [];
+                for (let j = 0; j < this.colsCount; j++) {
+                    const row = [];
+                    for (let i = 0; i < this.rowsCount; i++) {
+                        row.push(this.rows[i][j]);
+                    }
+                    result.push(row);
+                }
+                
+                return new Matrix(result);
+            }
+            
+            toString() {
+                return this.rows.map(row => `[${row.join(', ')}]`).join('\n');
+            }
+        }
+        
+        // Vector calculation function
+        function calculateVector() {
+            try {
+                const vector1Input = document.getElementById('vector1').value;
+                const vector2Input = document.getElementById('vector2').value;
+                const operation = document.getElementById('operation').value;
+                
+                // Parse vectors
+                const v1Elements = vector1Input.split(',').map(s => parseFloat(s.trim()));
+                const v2Elements = vector2Input.split(',').map(s => parseFloat(s.trim()));
+                
+                const v1 = new Vector(v1Elements);
+                const v2 = new Vector(v2Elements);
+                
+                let result;
+                switch(operation) {
+                    case 'add':
+                        result = v1.add(v2);
+                        break;
+                    case 'subtract':
+                        result = v1.subtract(v2);
+                        break;
+                    case 'dot':
+                        result = v1.dot(v2);
+                        break;
+                    case 'magnitude':
+                        result = v1.magnitude();
+                        break;
+                    case 'normalize':
+                        result = v1.normalize();
+                        break;
+                }
+                
+                document.getElementById('vector-result-text').textContent = 
+                    typeof result === 'number' ? result.toFixed(6) : result.toString();
+                document.getElementById('vector-result').style.display = 'block';
+            } catch (error) {
+                document.getElementById('vector-result-text').textContent = `Error: ${error.message}`;
+                document.getElementById('vector-result').style.display = 'block';
+            }
+        }
+        
+        // Matrix calculation function
+        function calculateMatrix() {
+            try {
+                const matrix1Input = document.getElementById('matrix1').value;
+                const matrix2Input = document.getElementById('matrix2').value;
+                const operation = document.getElementById('matrix-operation').value;
+                
+                // Parse matrices
+                const m1Rows = matrix1Input.split(';').map(row => 
+                    row.split(',').map(s => parseFloat(s.trim()))
+                );
+                const m2Rows = matrix2Input.split(';').map(row => 
+                    row.split(',').map(s => parseFloat(s.trim()))
+                );
+                
+                const m1 = new Matrix(m1Rows);
+                const m2 = new Matrix(m2Rows);
+                
+                let result;
+                switch(operation) {
+                    case 'add':
+                        result = m1.add(m2);
+                        break;
+                    case 'multiply':
+                        result = m1.multiply(m2);
+                        break;
+                    case 'transpose':
+                        result = m1.transpose();
+                        break;
+                }
+                
+                document.getElementById('matrix-result-text').innerHTML = 
+                    result.toString().replace(/\n/g, '<br>');
+                document.getElementById('matrix-result').style.display = 'block';
+            } catch (error) {
+                document.getElementById('matrix-result-text').textContent = `Error: ${error.message}`;
+                document.getElementById('matrix-result').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
